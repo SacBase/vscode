@@ -112,6 +112,9 @@
           "end": ";",
           "patterns": [
             {
+              "include": "#sac-comments"
+            },
+            {
               "name": "keyword.control.import.all.sac",
               "match": "\\ball\\b"
             },
@@ -242,6 +245,9 @@
           "end": "(?=\\{)",
           "patterns": [
             {
+              "include": "#sac-comments"
+            },
+            {
               "begin": "\\[",
               "beginCaptures": {
                 "0": {
@@ -278,7 +284,12 @@
               "name": "entity.name.function.sac"
             }
           },
-          "end": "(?=\\{)"
+          "end": "(?=\\{)",
+          "patterns": [
+            {
+              "include": "#sac-comments"
+            }
+          ]
         }
       ]
     },
@@ -362,9 +373,35 @@
           "end": "\\)",
           "patterns": [
             {
+              "include": "#sac-comments"
+            },
+            {
               "include": "#sac-shapes-in-calls"
             }
           ]
+        }
+      ]
+    },
+    "sac-comments": {
+      "patterns": [
+        {
+          "name": "comment.block.sac",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.sac"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.sac"
+            }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.sac",
+          "match": "//.*$"
         }
       ]
     }
