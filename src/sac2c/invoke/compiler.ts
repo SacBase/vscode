@@ -98,8 +98,9 @@ export function buildCompilerArgs(
   if (emitOutputs) {
     args.push("-o", resolveCompilerOutputBaseName(settings, documentPath), documentPath);
   } else {
-    // Diagnostics: don't write output files. Pass source path only.
-    args.push(documentPath);
+    // Diagnostics: stop after type checking (-btc) without printing the syntax tree (-noPAB).
+    // A full compile would also write a.out, a.out.c, ... next to the source file.
+    args.push("-btc", "-noPAB", documentPath);
   }
   return args;
 }
